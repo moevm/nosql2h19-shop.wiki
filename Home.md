@@ -40,9 +40,44 @@
 
 Возвращает массив `categories` объектов `categoryQuantity`
 
+### `POST import/:collectionId`
+Параметры на вход:
+* **collectionId: string** 
+Идентификатор коллекции передаётся в URL. Возможные значения: users, accounts, transactions
+* **body: text/csv**
+Тело запроса принимает на вход csv файл с необходимыми данными.
+
+**_Примеры файлов_**
+
+**users.csv**
+
+`name,age,sex`
+
+`Андрей Воропаев, 20, male`
+
+`Кирилл Жук, 21, female`
+
+
+**accounts.csv**
+
+`userId, money`
+
+`L1NuOy93H9bl36Fh9sSy, 5000`
+
+`L1NuOy93H9bl36Fh9sSy, 15000`
+
+
+**transactions.csv**
+
+`accountId,amount,category,created`
+
+`2532,100,Категория,1574762941000`
+
+`2532,150,Категория2,1572762941000`
 
 # Объекты
 
 ### `categoryQuantity`
 * **category: string** Название категории
 * **quantity: number** Количество транзакций этой категории
+
